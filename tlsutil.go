@@ -25,7 +25,7 @@ const (
 // newPrivateKey creates a new cryptographically-random private ECDSA key using
 // the P-256 curve.
 func newPrivateKey() (*ecdsa.PrivateKey, error) {
-	pk, err := ecdsa.GenerateKey(elliptic.P256(), crand.Reader)
+	pk, err := ecdsa.GenerateKey(elliptic.P384(), crand.Reader)
 	if err != nil {
 		return nil, fmt.Errorf("generate private key: %w", err)
 	}
